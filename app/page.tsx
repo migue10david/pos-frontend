@@ -2,8 +2,16 @@ import Graphic from "@/components/dashboard/Graphic";
 import PopularProducts from "@/components/dashboard/PopularProducts";
 import RecentSales from "@/components/dashboard/RecentSales";
 import TodaySales from "@/components/dashboard/TodaySales";
+import { loadSearchParams } from "@/lib/SearchParams";
 
-export default function Home() {
+type Props = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export default async function Home({ searchParams }: Props) {
+  const { page } = await searchParams;
+  const pageNumber = page ? parseInt(page as string, 10) : 1; 
+  const { createdAt } = await loadSearchParams(searchParams);
   return (
     <div className="bg-[#F4F3EC]">
       <div className="p-8 space-y-8">
@@ -22,7 +30,7 @@ export default function Home() {
         <TodaySales />
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-          <RecentSales />
+          <RecentSales page={pageNumber} createdAt={createdAt} />
           <PopularProducts />
         </div>
         <Graphic />
