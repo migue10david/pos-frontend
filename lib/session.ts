@@ -54,4 +54,5 @@ export async function createSession(payload: Session) {
 
 export async function deleteSession(){
    await (await cookies()).delete("session");
+   redirect("/auth/login");
 }

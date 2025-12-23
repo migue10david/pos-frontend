@@ -23,7 +23,7 @@ const CartArea = () => {
   );
 
   return (
-    <div className="w-full md:w-[400px] border-l bg-muted/30 flex flex-col h-full">
+    <div className="w-full md:w-[400px] border-l  flex flex-col h-full bg-[#FFFFFF]">
       <div className="p-4 border-b bg-background">
         <h2 className="font-semibold text-lg flex items-center gap-2">
           <ShoppingCart className="h-5 w-5" />

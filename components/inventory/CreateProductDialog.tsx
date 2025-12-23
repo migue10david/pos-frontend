@@ -14,8 +14,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { createProduct } from "@/lib/actions/productActions"
 import { ProductSchema, ProductValues } from "@/lib/schemas/schemas"
-import { BACKEND_URL } from "@/lib/utils"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -23,11 +23,13 @@ import { toast } from "sonner"
 export function CreateProductDialog() {
 
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
   const {register, handleSubmit} = useForm<ProductValues>({
     resolver: zodResolver(ProductSchema),
     defaultValues: {
       name: "",
       code: "",
+      cost: 0,
       price: 0,
       stock: 0,
     }
@@ -35,10 +37,10 @@ export function CreateProductDialog() {
 
   const onSubmit = async (data: ProductValues) => {
     const response = await createProduct(data);
-    console.log(response);
     if (response.ok) {
       toast.success("Producto creado exitosamente");
       setIsOpen(false);
+      router.refresh();
     }
     else {
       toast.error("Error al crear producto");
@@ -68,6 +70,11 @@ export function CreateProductDialog() {
           <div className="grid gap-3">
             <Label htmlFor="code">Código</Label>
             <Input id="code" type="text" {...register("code")} />
+          </div>
+
+          <div className="grid gap-3">
+            <Label htmlFor="cost">Costo</Label>
+           <Input id="cost" type="number" {...register("cost", { valueAsNumber: true })} />
           </div>
 
           <div className="grid gap-3">

@@ -9,6 +9,7 @@ import { toast } from "sonner"
 const ConfirmButton = () => {
 
     const orderItems = useCartStore(state => state.items)
+    const clearCart = useCartStore(state => state.clearCart)
     const items = orderItems.map((item) => ({
         productId: item.id,
         quantity: item.quantity
@@ -24,6 +25,7 @@ const ConfirmButton = () => {
         const response = await createOrder(order)
         if (response.ok) {
           toast.success("Orden creada exitosamente")
+          clearCart()
         }
         else {
           toast.error("Error al crear la orden")

@@ -1,7 +1,7 @@
 "use server"
 
 import { getSession } from "../session";
-import { CreateOrder, Order } from "../types/modelTypes";
+import { CreateOrder, LastDays, Order, Product, TodaySales } from "../types/modelTypes";
 import { BACKEND_URL } from "../utils";
 
 export const getOrders = async () => {
@@ -9,6 +9,24 @@ export const getOrders = async () => {
   const response = await res.json();
   return response as Order[];
 };
+
+export const getTotalMoneyOfDay = async () => {
+  const res = await fetch(`${BACKEND_URL}/order/total-day`);
+  const response = await res.json();
+  return response as TodaySales;
+}
+
+export const getTotalMoneyOfMonth = async () => {
+  const res = await fetch(`${BACKEND_URL}/order/total-month`);
+  const response = await res.json();
+  return response as LastDays[];
+}
+
+export const getPopularProductsOfMonth = async () => {
+  const res = await fetch(`${BACKEND_URL}/order/popular-products-month`);
+  const response = await res.json();
+  return response as { product: Product; quantity: number }[];
+}
 
 export const createOrder = async (order: CreateOrder) => {
 

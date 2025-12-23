@@ -14,7 +14,6 @@ const OrdersActions = ({ orderId }: Props) => {
 
     const handleConfirmOrder = async () => {
         const response = await confirmOrder(orderId);
-        console.log(response);
         if (response.ok) {
             toast.success("Orden confirmada");
         }

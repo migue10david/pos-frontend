@@ -18,7 +18,7 @@ const SearchBar = () => {
     }
   };
   return (
-    <div className="relative flex-1">
+    <div className="relative flex-1 bg-[#FFFFFF]">
       <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
       <Input placeholder="Buscar productos..." className="pl-8" value={name || ""}
         onChange={handleChange} />

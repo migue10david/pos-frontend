@@ -1,7 +1,7 @@
 "use client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Product } from "@/lib/types/modelTypes";
-import { AlertCircle, Package } from "lucide-react";
+import { AlertCircle, Package, ShoppingCart, Plus } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { useCartStore } from "@/store/cartStore";
 import { Button } from "../ui/button";
@@ -15,59 +15,59 @@ export function ProductCard({ product }: ProductProps) {
   const { addToCart } = useCartStore((state) => state);
 
   return (
-    <Card className="group flex flex-col h-full overflow-hidden rounded-xl border border-border shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
-      <div className="p-4 flex flex-col flex-grow">
-        {/* Nombre del producto */}
-        <div className="flex flex-row justify-between">
-          <h3 className="font-semibold text-foreground line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+    <Card className="group relative flex flex-col h-full overflow-hidden rounded-2xl border-muted/60 bg-card transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1">
+      <div className="p-5 flex flex-col grow">
+        
+        {/* Header: Badge de Stock */}
+        <div className="flex justify-between items-start mb-4">
+          <div className="flex items-center text-[10px] uppercase tracking-wider font-bold text-muted-foreground/80 bg-muted/50 px-2 py-1 rounded-md">
+            <Package className="h-3 w-3 mr-1" />
+            <span className="font-mono">{product.code}</span>
+          </div>
+          {isAvailable ? (
+            <Badge
+              variant="secondary"
+              className="bg-emerald-500/10 text-emerald-600 border-none hover:bg-emerald-500/20 transition-colors"
+            >
+              {product.stock} unidades
+            </Badge>
+          ) : (
+            <Badge variant="destructive" className="animate-pulse shadow-sm">
+              <AlertCircle className="h-3 w-3 mr-1" />
+              Sin stock
+            </Badge>
+          )}
+        </div>
+
+        {/* Cuerpo: Nombre */}
+        <div className="mb-6">
+          <h3 className="font-bold text-lg leading-tight text-foreground group-hover:text-primary transition-colors line-clamp-2">
             {product.name}
           </h3>
-          <div>
-            {isAvailable ? (
-              <Badge
-                variant="outline"
-                className="bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
-              >
-                {product.stock} en stock
-              </Badge>
-            ) : (
-              <Badge variant="destructive" className="flex items-center gap-1">
-                <AlertCircle className="h-3 w-3" />
-                Agotado
-              </Badge>
-            )}
+        </div>
+
+        {/* Footer: Precio y Botón */}
+        <div className="mt-auto pt-4 flex items-center justify-between border-t border-border/40">
+          <div className="flex flex-col">
+            <span className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">Precio</span>
+            <span className="text-2xl font-black text-foreground">
+              <span className="text-sm font-normal mr-0.5">$</span>
+              {product.price.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+            </span>
           </div>
-        </div>
-
-        {/* Código del producto */}
-        <div className="flex items-center text-xs text-muted-foreground mb-3">
-          <Package className="h-3 w-3 mr-1 opacity-70" />
-          <span className="font-mono">{product.code}</span>
-        </div>
-
-        {/* Precio */}
-        <div className="mt-auto">
 
           <Button
+            disabled={!isAvailable}
             onClick={() => addToCart(product)}
-            className="w-full relative bg-[#4b48ff] text-white font-medium text-[17px] px-4 py-[0.35em] pl-5 h-[2.8em] rounded-[0.9em] flex items-center overflow-hidden cursor-pointer shadow-[inset_0_0_1.6em_-0.6em_#714da6] group"
+            className="relative group/btn h-12 w-12 sm:w-auto sm:px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 shadow-lg shadow-primary/20 overflow-hidden"
           >
-            <span className="mr-10">{product.price.toFixed(2)}</span>
-            <div className="absolute right-[0.3em] bg-white h-[2.2em] w-[2.2em] rounded-[0.7em] flex items-center justify-center transition-all duration-300 group-hover:w-[calc(100%-0.6em)] shadow-[0.1em_0.1em_0.6em_0.2em_#7b52b9] active:scale-95">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-                className="w-[1.1em] transition-transform duration-300 text-[#7b52b9] group-hover:translate-x-[0.1em]"
-              >
-                <path fill="none" d="M0 0h24v24H0z"></path>
-                <path
-                  fill="currentColor"
-                  d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
-                ></path>
-              </svg>
+            <span className="hidden sm:inline-block font-bold tracking-tight transition-transform duration-300 group-hover/btn:-translate-x-8 opacity-100 group-hover/btn:opacity-0">
+              Agregar
+            </span>
+            <div className="absolute inset-0 flex items-center justify-center transition-all duration-300 translate-x-12 opacity-0 group-hover/btn:translate-x-0 group-hover/btn:opacity-100">
+              <Plus className="size-5 stroke-[3]" />
             </div>
+            <ShoppingCart className="sm:hidden size-5" />
           </Button>
         </div>
       </div>
